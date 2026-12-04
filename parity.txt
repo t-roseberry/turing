@@ -1,0 +1,6 @@
+start 0 0 R start
+start 1 1 R odd
+start _ E R halt
+odd 0 0 R odd
+odd 1 1 R start
+odd _ O R halt

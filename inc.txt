@@ -1,0 +1,6 @@
+start 0 0 R start
+start 1 1 R start
+start _ _ L carry
+carry 1 0 L carry
+carry 0 1 L halt
+carry _ 1 L halt

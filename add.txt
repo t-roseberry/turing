@@ -1,0 +1,5 @@
+start 1 1 R start
+start + 1 R find
+find 1 1 R find
+find _ _ L erase
+erase 1 _ L halt

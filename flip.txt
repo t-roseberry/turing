@@ -1,0 +1,3 @@
+start 0 1 R start
+start 1 0 R start
+start _ _ L halt

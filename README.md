@@ -20,6 +20,8 @@ In `turing.py`, `load_rules(filename)` returns a dictionary. A key is
 `(state, read)` and its value is `(write, move, next_state)`. For example,
 the rule `start 1 0 R start` becomes
 `rules[("start", "1")] = ("0", "R", "start")`.
+The command-line values are in `sys.argv`: the filename is at index 1 and
+the input tape is at index 2. You do not need to change the loader.
 
 ## Java
 
@@ -30,14 +32,16 @@ javac Rules.java Turing.java
 java Turing flip.txt 1011
 ```
 
-In `Rules.java`, `Rules.load(filename)` returns a `List<String[]>`. Each
+In `Rules.java`, `Rules.load(filename)` returns an `ArrayList<String[]>`. Each
 array contains five strings in this order: state, read, write, move, next
-state. The entry point is in `Turing.java`.
+state. The entry point is in `Turing.java`: the filename is `args[0]` and
+the input tape is `args[1]`. You do not need to change the loader.
 
 ## Your work
 
 The commands above currently report that the simulator is not implemented.
-Replace the TODO in your chosen language with your own simulator. It must:
+Replace the TODO and the placeholder message and exit in your chosen language
+with your own simulator. It must:
 
 - Start in state `start`, with the head on the leftmost input symbol.
 - Find the rule for the current state and scanned symbol; write, move, and

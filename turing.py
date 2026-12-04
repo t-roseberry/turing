@@ -1,4 +1,4 @@
-import argparse
+import sys
 
 
 def load_rules(filename):
@@ -15,17 +15,20 @@ def load_rules(filename):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Turing machine starter")
-    parser.add_argument("rule_file", help="path to a rule file")
-    parser.add_argument("input_tape", help="initial tape contents")
-    args = parser.parse_args()
+    if "-h" in sys.argv[1:] or "--help" in sys.argv[1:]:
+        print("Usage: python turing.py <rule-file> <input-tape>")
+        return 0
+    if len(sys.argv) != 3:
+        print("Usage: python turing.py <rule-file> <input-tape>", file=sys.stderr)
+        return 1
 
-    rules = load_rules(args.rule_file)
-    input_tape = args.input_tape
+    rules = load_rules(sys.argv[1])
+    input_tape = sys.argv[2]
 
     # TODO: Build the simulator using rules and input_tape.
-    parser.exit(1, "Simulator not implemented yet.\n")
+    print("Simulator not implemented yet.", file=sys.stderr)
+    return 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

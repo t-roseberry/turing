@@ -4,12 +4,11 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.List;
 
 public class Rules {
     // Each array contains: state, read, write, move, next state.
-    public static List<String[]> load(String filename) throws IOException {
-        List<String[]> rules = new ArrayList<String[]>();
+    public static ArrayList<String[]> load(String filename) throws IOException {
+        ArrayList<String[]> rules = new ArrayList<String[]>();
         try (BufferedReader in = Files.newBufferedReader(
                 Paths.get(filename), StandardCharsets.UTF_8)) {
             String line;

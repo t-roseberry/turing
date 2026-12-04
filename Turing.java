@@ -1,5 +1,5 @@
 import java.io.IOException;
-import java.util.List;
+import java.util.ArrayList;
 
 public class Turing {
     public static void main(String[] args) throws IOException {
@@ -8,7 +8,7 @@ public class Turing {
             System.exit(1);
         }
 
-        List<String[]> rules = Rules.load(args[0]);
+        ArrayList<String[]> rules = Rules.load(args[0]);
         String inputTape = args[1];
 
         // TODO: Build the simulator using rules and inputTape.

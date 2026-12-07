@@ -32,6 +32,9 @@ javac Rules.java Turing.java
 java Turing flip.txt 1011
 ```
 
+From Command Prompt, you can also run `run.bat flip.txt 1011`. It compiles the
+Java sources and then passes the rule file and input tape to the simulator.
+
 In `Rules.java`, `Rules.load(filename)` returns an `ArrayList<String[]>`. Each
 array contains five strings in this order: state, read, write, move, next
 state. The entry point is in `Turing.java`: the filename is `args[0]` and
@@ -39,9 +42,11 @@ the input tape is `args[1]`. You do not need to change the loader.
 
 ## Your work
 
-The commands above currently report that the simulator is not implemented.
-Replace the TODO and the placeholder message and exit in your chosen language
-with your own simulator. It must:
+The Python command reports that the simulator is not implemented. The Java
+command prints the loaded rule table, the input tape with the head position in
+brackets, and the first rule as starter output. Neither version simulates a
+Turing machine yet. Replace the TODO and starter output in your chosen
+language with your own simulator. It must:
 
 - Start in state `start`, with the head on the leftmost input symbol.
 - Find the rule for the current state and scanned symbol; write, move, and
